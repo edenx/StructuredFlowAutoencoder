@@ -646,19 +646,10 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MPLBACKEND=Agg \
 
 For the original runtime reconnect, the annotated notebook gives the dependency installation before matched training and the probe ZIP extraction before evaluation. The gene-expression data search yielded no input files. Gene-expression and pendulum results are outside this completed workflow.
 
-## Files for teammates
+## Checkpoints and evaluation data
 
-The [run index](results/runs.json) maps experiment names to checkpoint folders. The [checkpoint inventory](results/checkpoints.csv) records the saved epochs and available hashes. Small result tables, per-seed JSON files and selected plots live in `results/`. The training checkpoints, shared MNIST split, data and full logs stay in the Drive archive. The [source-change record](docs/source-changes.md) explains our edits to the authors’ files.
+A checkpoint stores the weights learned at a particular training epoch. Each evaluation loads the checkpoint for its experiment. For example, the continuous Pinwheel CNF evaluation loads epoch 773 to generate new points, then compares them with a freshly drawn reference set using W1. The checkpoint inventory gives the filename and epoch for each reported model. Where a SHA-256 hash is available, it can be used to verify a downloaded file. [Checkpoint inventory](results/checkpoints.csv)
 
-## How the fork and commits work
+To locate a model, look up its experiment key in the run index and open `exp/logs/<run folder>/` in the archive. For the matched MNIST comparison, `exp/mnist_split_seed123.pt` contains the training and validation image indices used by both the VAE and Gaussian SFA. [Run index](results/runs.json) · [Experiment archive on Google Drive](https://drive.google.com/drive/folders/1xYS67u2z0mUunRX1oPWwjyPs4lGuts2s)
 
-The fork is the team’s GitHub copy of the authors’ repository. The local folder named `course-fork` is a clone of that copy. Our work lives on a branch named `course-reproduction`. Each commit records one reviewable change. The initial import groups the existing snapshot, while later commits separately record the notebook cleanup and the experiment walkthrough. Experiment dates and outputs come from the run records.
-
-From the local clone, inspect the commits and publish the branch when ready:
-
-```bash
-git log --oneline 05e8907..HEAD
-git push -u origin course-reproduction
-```
-
-Once published, teammates can open the `course-reproduction` branch on GitHub and follow this README. The ZIP provides the same files for Drive or offline reading. Run Git commands in the clone that contains the commit history.
+The repository includes the evaluation scripts, per-seed metrics, summary tables and selected figures. The linked archive holds the model weights, shared split, datasets and full training logs. [Results](results/) · [Changes to the authors’ code](docs/source-changes.md)

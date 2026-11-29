@@ -47,3 +47,6 @@ src_vae/*
 # unused configs (no matching runner)
 configs/cifar.yml
 configs/lds.yml
+
+# Local course archive for notebook reruns
+/work/

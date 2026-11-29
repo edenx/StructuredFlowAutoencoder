@@ -1,0 +1,42 @@
+{
+  "checkpoint": "best-checkpoint-epoch=194-val_loss=1.58.ckpt",
+  "epoch": 194,
+  "noise_seed": 1001,
+  "results": [
+    {
+      "sigma": 0.0,
+      "n": 10000,
+      "accuracy": 0.6114,
+      "drop_percentage_points": 0.0,
+      "mean_standardized_rms_shift": 0.0
+    },
+    {
+      "sigma": 0.1,
+      "n": 10000,
+      "accuracy": 0.4355,
+      "drop_percentage_points": 17.59,
+      "mean_standardized_rms_shift": 0.8571018891925829
+    },
+    {
+      "sigma": 0.2,
+      "n": 10000,
+      "accuracy": 0.3483,
+      "drop_percentage_points": 26.31,
+      "mean_standardized_rms_shift": 1.196699234319694
+    },
+    {
+      "sigma": 0.3,
+      "n": 10000,
+      "accuracy": 0.2981,
+      "drop_percentage_points": 31.33,
+      "mean_standardized_rms_shift": 1.4531458635899581
+    },
+    {
+      "sigma": 0.5,
+      "n": 10000,
+      "accuracy": 0.2193,
+      "drop_percentage_points": 39.21,
+      "mean_standardized_rms_shift": 1.9166867878026783
+    }
+  ]
+}

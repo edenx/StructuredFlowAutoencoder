@@ -45,6 +45,7 @@ def parse_args_and_config():
     parser.add_argument('--runner', type=str, required=True,
                         choices=list(RUNNERS.keys()),
                         help='Which runner to use: ' + ', '.join(RUNNERS.keys()))
+    parser.add_argument('--checkpoint', help='Checkpoint path for continuous Pinwheel sampling')
     parser.add_argument('--doc', type=str, default=None,
                         help='Log folder name (defaults to --runner value)')
     parser.add_argument('--comment', type=str, default='', help='A string for experiment comment')

@@ -1,0 +1,33 @@
+{
+  "seed": 1001,
+  "checkpoint": "best-checkpoint-epoch=176-val_loss=1.59.ckpt",
+  "device": "cuda",
+  "digit": 2,
+  "draw": 0,
+  "failed_draws": 7,
+  "probe": {
+    "noise": {
+      "nonfinite": 0,
+      "max_abs_finite": 3.400169236170827
+    },
+    "latent": {
+      "nonfinite": 0,
+      "max_abs_finite": 37.354232205693314
+    },
+    "initial_velocity": {
+      "nonfinite": 0,
+      "max_abs_finite": 3.657291382428284
+    },
+    "dopri5_2000": {
+      "error": "underflow in dt 0.0"
+    },
+    "midpoint_0.01": {
+      "nonfinite": 784,
+      "max_abs_finite": null
+    },
+    "midpoint_0.005": {
+      "nonfinite": 784,
+      "max_abs_finite": null
+    }
+  }
+}

@@ -1,0 +1,8 @@
+run,checkpoint,epoch,sha256
+pinwheel_cnf_seed123,best-checkpoint-epoch=773-val_loss=1.65.ckpt,773,749f7808d8db41d70a46d2ec9925ef82f2b1c6a5f3beb91a74d7b096e0055882
+pinwheel_gaussian_seed123,best-checkpoint-epoch=917-val_loss=8.43.ckpt,917,ca4eccd832c0ddeec2f8c634111bbd68699d9d123485828c8c8aa1ef159ce42f
+pinwheel_mixture_seed123_20261126_154438,best-checkpoint-epoch=398-val_loss=7.92.ckpt,398,
+mnist_gaussian_seed123_20261126_172238,best-checkpoint-epoch=185-val_loss=1.60.ckpt,185,
+mnist_mixture_seed123_20261126_185944,best-checkpoint-epoch=176-val_loss=1.59.ckpt,176,
+mnist_sfa_matched_seed123_nknm3h7n,best-checkpoint-epoch=194-val_loss=1.58.ckpt,194,
+mnist_vae_seed123_ffa1o9dz,best.pt,196,

@@ -29,7 +29,7 @@ from pytorch_lightning.callbacks import ModelCheckpoint
 
 from dataloader.dataloader_mnist import *
 from dataloader.dataloader_pinwheel import *
-from dataloader.dataloader_hvg import *
+
 
 import gc
 gc.collect()
@@ -189,7 +189,7 @@ class LightningModule(pl.LightningModule):
 	def generate_img(self, x, y, latent=False):
 		self.vt.eval()
 		self.rt.eval()
-		ssim = StructuralSimilarityIndexMeasure()
+		ssim = StructuralSimilarityIndexMeasure().to(x.device)
 		loss_ssim = []
 
 		fig, axes = plt.subplots(self.config.data.n_classes, 8, figsize=(10, 10))
@@ -235,7 +235,7 @@ class LightningModule(pl.LightningModule):
 			gen_img = x0_new.repeat(1, 3, 1, 1).to(torch.float32)
 			ssim_score = ssim(real_img, gen_img)
 
-			loss_ssim.append(ssim_score)
+			loss_ssim.append(ssim_score.item())
 
 		plt.tight_layout()
 		# plt.savefig(os.path.join(self.args.log_sample_path, '{}_sampels.png'.format(ckpt_file)))
@@ -299,7 +299,7 @@ class LightningModule(pl.LightningModule):
 		if self.config.flow.fix_z:
 			z0 = self.rt.sample(x0)
 		else:
-			z1 = self.priorz.sample((len(x),)).to(self.config.device)
+			z1 = self.priorz.sample((n,)).to(self.config.device)
 			z0 = self.rt.decode(z1, x0)
 
 		return x0
@@ -326,6 +326,7 @@ class LightningModule(pl.LightningModule):
 		inv_dict = {v: k for k, v in dict.items()}
 		cell_type = [inv_dict.get(i) for i in y0_np]
 
+		import anndata as ad
 		adata0 = ad.AnnData(x0_np)
 		adata0.obs['cell_type'] = cell_type
 		
@@ -345,7 +346,8 @@ class LightningModule(pl.LightningModule):
 		if z1.shape[1] == 1:
 			fig = plt.figure(figsize=(8, 6))
 			ax = fig.add_subplot(111)
-			scatter = ax.scatter(x[:,0], x[:,1], c=z0_np, cmap=plt.colormaps['hsv'], s=10)
+			coords = x.detach().cpu().numpy()
+			scatter = ax.scatter(coords[:,0], coords[:,1], c=z0_np, cmap=plt.colormaps['hsv'], s=10)
 			cbar = plt.colorbar(scatter, ax=ax, pad=0.1, orientation='vertical', shrink=0.5)
 			# ax.set_title("Generated latent z given x")
 
@@ -474,7 +476,7 @@ class LightningModule(pl.LightningModule):
 		n = len(X)
 
 		# compute distance between true sample to generated samples
-		if self.config.model.cnn:
+		if self.config.model.cnn and self.config.data.dataset != "PinWheel":
 			if self.args.sample:
 				nmi, ari, vs = self.test_plot_latent(X.to(torch.float64), y, in_sample=self.config.data.in_sample)
 				self.log('test_nmi', nmi, on_step=True, on_epoch=True, sync_dist=True, prog_bar=True, logger=True)
@@ -486,7 +488,7 @@ class LightningModule(pl.LightningModule):
 				if eps is not None:
 					self.eps.append(eps)
 		else:
-			if self.args.config == "pinwheel.yml":
+			if self.config.data.dataset == "PinWheel":
 
 				xnew = self.test_generate(n)
 				xnew = xnew.cpu().detach().numpy()
@@ -549,7 +551,7 @@ class PinWheelRunner():
 				freqs=self.config.flow.freqs
 				).to(self.config.device)
 
-		self.priorz = Normal(torch.zeros(self.d), torch.ones(self.d))
+		self.priorz = Normal(torch.zeros(self.d, device=config.device), torch.ones(self.d, device=config.device))
 
 		# Define the ModelCheckpoint callback
 		checkpoint_callback = ModelCheckpoint(
@@ -604,17 +606,18 @@ class PinWheelRunner():
 			)
 
 	def sample(self):
-		dataset, test_dataset = get_dataset(self.config.data.n_classes, "data", 2000, 2000)
+		ckpt_path = self.args.checkpoint
+		if not ckpt_path or not os.path.isfile(ckpt_path):
+			raise FileNotFoundError("Pass --checkpoint with the path to a saved Pinwheel .ckpt file.")
+		data_dir = os.path.join(self.args.image_folder, "data")
+		os.makedirs(data_dir, exist_ok=True)
+		os.makedirs(data_dir + "_test", exist_ok=True)
+		_, test_dataset = get_dataset(self.config.data.n_classes, data_dir, 2000, 2000)
 
 		test_dataloader = DataLoader(test_dataset, batch_size=500, shuffle=True,
 							num_workers=self.config.data.num_workers, drop_last=True)
 
 		model = LightningModule(self.vt, self.rt, self.priorz, self.config, self.args)
-
-		_ckpt_path = os.path.join(self.args.tb_path, "lightning_logs/version_0/checkpoints")
-		ckpt_files = [f for f in 
-		os.listdir(_ckpt_path) if f.endswith('.ckpt')]
-		ckpt_path = os.path.join(_ckpt_path, ckpt_files[-1])
 
 		self.trainer.test(model, dataloaders=test_dataloader, ckpt_path=ckpt_path)
 
@@ -669,7 +672,7 @@ class MNISTRunner():
 
 		if torch.cuda.is_available():
 			accelerator='gpu'
-			strategy="ddp"
+			strategy="auto" if torch.cuda.device_count() == 1 else "ddp"
 			devices="auto"
 		else:
 			accelerator='cpu'
@@ -806,6 +809,7 @@ class HVGRunner():
 
 	def train(self):
 		# load data
+		from dataloader.dataloader_hvg import get_hvg_dataloaders
 		train_dataloader, val_dataloader, _ = get_hvg_dataloaders(
 			dat_dir="data", batch_size= self.config.training.batch_size,
 			num_workers=self.config.data.num_workers)
@@ -822,6 +826,7 @@ class HVGRunner():
 			)
 
 	def sample(self):
+		from dataloader.dataloader_hvg import get_hvg_dataloaders
 		_, val_dataloader, test_dataloader = get_hvg_dataloaders(
 	    	dat_dir="data", batch_size=1226, num_workers=self.config.data.num_workers)
 		model = LightningModule(self.vt, self.rt, self.priorz, self.config, self.args)

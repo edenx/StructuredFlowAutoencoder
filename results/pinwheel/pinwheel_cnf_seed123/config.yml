@@ -1,0 +1,48 @@
+!!python/object:argparse.Namespace
+data: !!python/object:argparse.Namespace
+  channel: 1
+  dataset: PinWheel
+  dtype: torch.float32
+  logit_transform: true
+  n_classes: 5
+  num_workers: 0
+  samplesize: 10000
+  size: 2
+  test_samplesize: 1000
+flow: !!python/object:argparse.Namespace
+  cnf: false
+  fix_z: false
+  freqs: 0
+  mul: 0.001
+  n_comp: 5
+  ngf: 200
+  sig_min: 1.0e-05
+  z_depth: 2
+  z_dim: 1
+model: !!python/object:argparse.Namespace
+  cnn: true
+  fixz: true
+  ngf: 200
+  nllk: true
+  path: ot
+  v: 0.4
+optim: !!python/object:argparse.Namespace
+  clip_value: 1.0
+  lr: 0.001
+  multiplier: 0.4
+  weight_decay: 0.0001
+sample: !!python/object:argparse.Namespace
+  n_gen: 5000
+test: !!python/object:argparse.Namespace
+  batch_size: 64
+  begin_ckpt: 5000
+  end_ckpt: 300000
+training: !!python/object:argparse.Namespace
+  ELBOreg: 0.01
+  alpha: 0.0
+  batch_size: 256
+  clipval: 1.0
+  n_epochs: 1000
+  n_iters: 1000001
+  snapshot_freq: 10
+  snapshot_sampling: true

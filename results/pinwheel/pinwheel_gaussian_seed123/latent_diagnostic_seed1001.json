@@ -1,0 +1,17 @@
+{
+  "checkpoint": "best-checkpoint-epoch=917-val_loss=8.43.ckpt",
+  "evaluation_seed": 1001,
+  "n": 10000,
+  "x1_gt_x2": {
+    "n": 5948,
+    "mean_posterior_mean": -0.044835521106202425,
+    "sd_of_posterior_means": 1.354907405947611e-06,
+    "mean_posterior_sd": 0.07979492366533045
+  },
+  "x1_le_x2": {
+    "n": 4052,
+    "mean_posterior_mean": -0.04461684516019379,
+    "sd_of_posterior_means": 8.491805939580461e-08,
+    "mean_posterior_sd": 0.08037626124596967
+  }
+}

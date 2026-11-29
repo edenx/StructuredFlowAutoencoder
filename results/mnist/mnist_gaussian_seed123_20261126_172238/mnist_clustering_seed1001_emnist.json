@@ -1,0 +1,21 @@
+{
+  "checkpoint": "best-checkpoint-epoch=185-val_loss=1.60.ckpt",
+  "epoch": 185,
+  "seed": 1001,
+  "results": [
+    {
+      "split": "emnist_test_1000",
+      "n": 1000,
+      "nmi": 0.19274594115649732,
+      "ari": 0.04834414199496113,
+      "vendi": 3.945364305428948
+    },
+    {
+      "split": "emnist_train_6000",
+      "n": 6000,
+      "nmi": 0.1384635987006786,
+      "ari": 0.04683676510669898,
+      "vendi": 3.945974081919886
+    }
+  ]
+}

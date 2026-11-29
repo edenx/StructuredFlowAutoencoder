@@ -20,7 +20,7 @@ from dataloader.dataloader_pinwheel import *
 
 import pytorch_lightning as pl
 from pytorch_lightning.callbacks import ModelCheckpoint
-from lightning.pytorch.strategies import DDPStrategy
+from pytorch_lightning.strategies import DDPStrategy
 
 
 import gc
@@ -178,7 +178,7 @@ class PinWheelMixtureLightningModule(pl.LightningModule):
 
         with torch.no_grad():
             # posterior predictive
-            x1 = torch.randn(self.config.sample.n_gen, self.config.data.size)
+            x1 = torch.randn(self.config.sample.n_gen, self.config.data.size, device=x.device)
             # generated samples
             logits1 = self.priorpi.sample((self.config.sample.n_gen,)).to(x.device)
             # z1idx = F.gumbel_softmax(logits1, tau=self.config.flow.tau, hard=False)
@@ -220,7 +220,7 @@ class PinWheelMixtureLightningModule(pl.LightningModule):
                         logits0, z0idx = self.Rt.rsample(x0, t0)
                         pi0 = softmax(logits0/self.beta, dim=-1)
                         kidx = torch.argmax(pi0, dim=-1).squeeze()
-                        cax.hist(kidx, bins=20, alpha=0.7)
+                        cax.hist(kidx.detach().cpu().numpy(), bins=20, alpha=0.7)
                     else:
                         cax.axis("off")
                     if j==0:
@@ -309,7 +309,7 @@ class PinWheelMixtureRunner():
 
         if torch.cuda.is_available():
             accelerator='gpu'
-            strategy=DDPStrategy(find_unused_parameters=True)
+            strategy = DDPStrategy(find_unused_parameters=True) if torch.cuda.device_count() > 1 else "auto"
             devices="auto"
         else:
             accelerator='cpu'
@@ -322,6 +322,7 @@ class PinWheelMixtureRunner():
         self.trainer = pl.Trainer(
             max_epochs=self.config.training.n_epochs, 
             # accelerator='gpu',
+            inference_mode=False,  # Validation likelihood uses autograd for the trace.
             accelerator = accelerator,
             devices=devices,
             strategy=strategy,
@@ -922,7 +923,7 @@ class MNISTMixtureRunner():
 
         self.rt = GaussianMixtureComponent(
             self.k, self.d, self.c*self.p**2, hidden_features=[self.config.flow.ngf]*0
-            , hidden_dim=28*28
+            , hidden_dim=self.k
             , fct=nn.Tanh()
             , in_ch=self.c
             , freqs=self.config.flow.freqs
@@ -949,7 +950,7 @@ class MNISTMixtureRunner():
 
         if torch.cuda.is_available():
             accelerator='gpu'
-            strategy=DDPStrategy(find_unused_parameters=True)
+            strategy = DDPStrategy(find_unused_parameters=True) if torch.cuda.device_count() > 1 else "auto"
             devices="auto"
         else:
             accelerator='cpu'
@@ -960,7 +961,8 @@ class MNISTMixtureRunner():
         plot_loss_callback = PlotLossCallback(save_path=os.path.join(self.args.log_sample_path, f'loss.png'), update_interval=1)
         plot_llk_callback = PlotLogLikelihoodCallback(save_path=self.args.log_sample_path, log_keys=("val_log_lik", "val_log_post_z"))
         self.trainer = pl.Trainer(
-            max_epochs=self.config.training.n_epochs, 
+            max_epochs=getattr(self.config.training, "trainer_epochs", self.config.training.n_epochs),
+            inference_mode=False,  # Validation likelihood differentiates the field.
             # accelerator='gpu',
             accelerator = accelerator,
             devices=devices,

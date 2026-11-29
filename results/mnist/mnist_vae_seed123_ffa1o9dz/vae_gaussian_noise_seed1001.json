@@ -1,0 +1,42 @@
+{
+  "epoch": 196,
+  "noise_seed": 1001,
+  "selected_C": 1.0,
+  "results": [
+    {
+      "sigma": 0.0,
+      "n": 10000,
+      "accuracy": 0.9314,
+      "drop_percentage_points": 0.0,
+      "mean_standardized_rms_shift": 0.0
+    },
+    {
+      "sigma": 0.1,
+      "n": 10000,
+      "accuracy": 0.6552,
+      "drop_percentage_points": 27.62,
+      "mean_standardized_rms_shift": 0.7578396091714664
+    },
+    {
+      "sigma": 0.2,
+      "n": 10000,
+      "accuracy": 0.5101,
+      "drop_percentage_points": 42.13,
+      "mean_standardized_rms_shift": 0.9949752778065832
+    },
+    {
+      "sigma": 0.3,
+      "n": 10000,
+      "accuracy": 0.4144,
+      "drop_percentage_points": 51.7,
+      "mean_standardized_rms_shift": 1.1747247016511946
+    },
+    {
+      "sigma": 0.5,
+      "n": 10000,
+      "accuracy": 0.2833,
+      "drop_percentage_points": 64.81,
+      "mean_standardized_rms_shift": 1.5357167684595598
+    }
+  ]
+}

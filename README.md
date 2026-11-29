@@ -1,99 +1,28 @@
-# SFA: Stochastic Flow Analysis
+# Structured Flow Autoencoder reproduction
 
-Flow matching framework for generative modeling with mixture latent variables across multiple data modalities.
+We used the authors’ repository to study Pinwheel generation and MNIST representations. A separate course experiment compares a conventional VAE and Gaussian SFA on the same MNIST split. The notebook opens in review mode so teammates can inspect the completed work before choosing experiments to rerun.
 
-## Project Structure
+## Start here
 
-```
-SFA/
-├── src_sfa/                # Main source code
-│   ├── main.py             # Entry point (training & evaluation)
-│   ├── sfa_llk.py          # Unified vector field (LLK) — supports mlp, cnn, cnn_film, resnet, unet
-│   ├── sfa.py              # Continuous priors (GaussianPrior, CNF, FlowMatchingLoss)
-│   ├── sfa_discrete.py     # Mixture components (CatNF_fixed, GaussianMixtureComponent, FlowMatchingLossMixture)
-│   ├── sfa_lds.py          # Sequence models (LatentDynamicalSystem, fullCNF, FlowMatchingLossSeq)
-│   ├── runner_continuous.py    # Runners: PinWheel, MNIST, HVG (continuous latent)
-│   ├── runner_mixture.py       # Runners: PinWheel, MNIST (mixture latent)
-│   ├── runner_pendulum.py      # Runner: Pendulum (sequential latent)
-│   ├── callbacks.py        # Lightning callbacks for plotting
-│   ├── Scheduler.py        # Learning rate schedulers (warmup)
-│   └── utils.py            # Shared utilities (PCA, t-SNE, metrics)
-├── configs/                # YAML config files per experiment
-├── models/                 # Neural network architectures (MLP, UNet)
-└── dataloader/             # Dataset loaders (pinwheel, MNIST, HVG, pendulum, etc.)
-```
+Open [the course notebook](notebooks/SFA.ipynb). For Colab before the branch is published, copy this repository folder to `MyDrive/AdvDeep/course-fork` and upload the notebook through **File → Upload notebook**. After publication, open it through Colab’s GitHub tab by selecting the fork and the `course-reproduction` branch. To review locally, open the notebook from this repository in a Python Jupyter environment with pandas, matplotlib and IPython.
 
-## Runners
+Leave `TRAIN` and `EVALUATE` empty to display the archived results. To repeat an experiment, add its key to the relevant set in Section 1 and run the sections in order. The notebook prints the selected archive path. Existing Colab checkpoints belong under `MyDrive/AdvDeep/SFA-Colab/exp/logs`. For local reruns, set the environment variable `SFA_ARCHIVE` to the downloaded SFA-Colab folder before starting Jupyter. For a fresh matched comparison, train the VAE first to create the saved 55,000/5,000 split.
 
-| Runner | Config | Data | Latent |
-|--------|--------|------|--------|
-| `pinwheel` | `pinwheel.yml` | 2D synthetic pinwheel | Continuous z |
-| `mnist` | `mnist.yml` | MNIST images | Continuous z |
-| `hvg` | `hvg.yml` | Highly variable genes | Continuous z |
-| `pinwheel_mixture` | `pinwheel_discrete.yml` | 2D synthetic pinwheel | Mixture (pi, z) |
-| `mnist_mixture` | `mnist.yml` | MNIST images | Mixture (pi, z) |
-| `pendulum` | `pendulum.yml` | Pendulum image sequences | Sequential z(t) |
+| Folder | Contents |
+|---|---|
+| notebooks/ | One ordered notebook for review, training and evaluation |
+| src_sfa/, models/, dataloader/, configs/ | Authors’ implementation and configurations, with the documented course changes |
+| reproduction/ | Course training and evaluation scripts, including the VAE and matched-split comparison |
+| results/pinwheel/ | Metrics, configuration snapshots and representative figures |
+| results/mnist/ | Summary tables and per-run evaluation records |
+| docs/ | Source changes and original README |
 
-## Training
+The [run index](results/runs.json) maps notebook keys to historical checkpoint directories. The [checkpoint inventory](results/checkpoints.csv) records available identifiers. Keep trained weights, split tensors, raw datasets, TensorBoard logs and full training archives on Drive. Commit compact evidence such as per-seed JSON, comparison tables and selected figures. Teammates can review every archived section without downloading checkpoints.
 
-```bash
-cd src_sfa
+## Interpreting the results
 
-# MNIST with mixture latent
-python main.py --config mnist.yml --runner mnist_mixture --ni
+* The corrected authors’ CNF sampling route gave normalized W1 **0.3587** on 10,000 fresh reference points. The earlier reproduction evaluator gave **0.3467**. The published numerical target remains unresolved. [Authors’ route result](results/pinwheel/pinwheel_cnf_seed123/author_sample_seed1001.json)
+* The mixture MNIST checkpoint had higher hard NMI and ARI than the Gaussian checkpoint across the five reported evaluation seeds. The mixture SSIM remained undefined because decoding produced nonfinite values. [MNIST summary](results/mnist/summary.csv)
+* On the matched 10,000-digit test set the VAE probe reached **93.14%** clean accuracy and Gaussian SFA reached **61.14%**. The VAE retained higher absolute accuracy at all tested noise levels. [Noise comparison](results/mnist/matched_noise_comparison.csv)
 
-# MNIST with continuous latent
-python main.py --config mnist.yml --runner mnist --ni
-
-# Pinwheel with mixture latent
-python main.py --config pinwheel_discrete.yml --runner pinwheel_mixture --ni
-
-# Pinwheel with continuous latent
-python main.py --config pinwheel.yml --runner pinwheel --ni
-
-# Pendulum sequences
-python main.py --config pendulum.yml --runner pendulum --ni
-```
-
-`--ni` suppresses interactive prompts (auto-overwrites existing logs). Logs and checkpoints are saved to `exp/logs/<runner_name>/`.
-
-### Resume training
-
-```bash
-python main.py --config mnist.yml --runner mnist_mixture --resume_training --ni
-```
-
-### Custom log folder
-
-```bash
-python main.py --config mnist.yml --runner mnist_mixture --doc my_experiment --ni
-```
-
-## Evaluation
-
-```bash
-# Test / evaluation
-python main.py --config mnist.yml --runner mnist_mixture --test --ni
-
-# Generate figures
-python main.py --config mnist.yml --runner mnist_mixture --figure --ni
-```
-
-## Key Config Options
-
-In `configs/*.yml`:
-
-- `model.type`: LLK architecture — `"cnn"` or `"mlp"`
-- `flow.z_dim`: Latent dimension
-- `flow.pi_dim`: Number of mixture components (mixture runners)
-- `flow.beta`: Softmax temperature for mixture assignment
-- `training.n_epochs`: Number of training epochs
-- `training.alpha`: Regularization weight
-- `optim.lr`: Learning rate
-
-## Setup
-
-```bash
-conda env create -f environment.yml
-conda activate my_env
-```
+See [source changes](docs/source-changes.md) and the [original project instructions](docs/UPSTREAM_README.md). Archived outputs came from several historical runs. The consolidated notebook brings their procedures into one checkout. A complete rerun of all training stages on this branch is pending.

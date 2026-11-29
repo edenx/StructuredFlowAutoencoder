@@ -1,0 +1,13 @@
+{
+  "epoch": 194,
+  "split": "mnist_split_seed123.pt",
+  "n_test": 10000,
+  "validation_accuracy_by_C": {
+    "0.01": 0.6018,
+    "0.1": 0.6046,
+    "1.0": 0.6046,
+    "10.0": 0.6048
+  },
+  "selected_C": 10.0,
+  "clean_test_accuracy": 0.6114
+}

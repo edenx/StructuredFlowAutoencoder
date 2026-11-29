@@ -9,9 +9,7 @@ import torch.nn.functional as F
 from torch.distributions import Normal
 from torchdiffeq import odeint, odeint_adjoint
 
-from dataloader.dataloader_pinwheel import *
-from utils import *
-from models.nn import *
+from models.nn import MLP
 
 torch.set_printoptions(precision=3)
 
@@ -31,7 +29,7 @@ class GaussianPrior(nn.Module):
         
     def forward(self, x:Tensor, t:Tensor=torch.Tensor([0]), min_variance=1e-5):
         x = x.flatten(start_dim=1) if x.ndim >= 4 else x
-        t = self.freqs * t[..., None]
+        t = self.freqs * t.to(x.device)[..., None]
         xemb = self.embx(x)
         temb = torch.cat((t.cos(), t.sin()), dim=-1)
         temb = temb.expand(*x.shape[:-1], -1)

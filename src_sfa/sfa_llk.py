@@ -137,10 +137,7 @@ class LLK(nn.Module):
         # )
         seq_dim = self.dsemb if self.has_seq_emb else 0
         self.fc1 = MLP(
-            # self.hidden_dim + self.x_flat_dim + self.dtemb + seq_dim,
-            # z_features + self.x_flat_dim + self.dtemb + seq_dim,
-            self.hidden_dim*2+ self.dtemb + seq_dim,
-            # self.hidden_dim*3 + seq_dim,
+            self.dtemb + self.hidden_dim + self.x_flat_dim + seq_dim,
             self.x_flat_dim, **kwargs)
     
     def _build_mlp_film(self, x_features, z_features, in_ch, freqs, mod_ch, num_blocks, droprate, **kwargs):

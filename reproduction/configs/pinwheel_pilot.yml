@@ -1,0 +1,9 @@
+# Overrides to configs/pinwheel.yml for a quick end-to-end check.
+training:
+  n_epochs: 2
+  batch_size: 64
+data:
+  samplesize: 64        # per class, 320 points in total
+  test_samplesize: 32   # per class, 160 validation points before drop_last
+flow:
+  fix_z: true           # Gaussian posterior described in Appendix B.1

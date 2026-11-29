@@ -1,0 +1,39 @@
+{
+  "checkpoint": "best-checkpoint-epoch=185-val_loss=1.60.ckpt",
+  "epoch": 185,
+  "seed": 1004,
+  "results": [
+    {
+      "split": "test_1000",
+      "n": 1000,
+      "nmi": 0.17309852160441272,
+      "ari": 0.08974839155929984,
+      "vendi": 3.49075641826152,
+      "representation": "draw"
+    },
+    {
+      "split": "test_1000",
+      "n": 1000,
+      "nmi": 0.17860327453948763,
+      "ari": 0.09362484974696983,
+      "vendi": 3.474591102906126,
+      "representation": "mean"
+    },
+    {
+      "split": "train_3000",
+      "n": 3000,
+      "nmi": 0.13450795744260735,
+      "ari": 0.07207883863447925,
+      "vendi": 3.5367223293369805,
+      "representation": "draw"
+    },
+    {
+      "split": "train_3000",
+      "n": 3000,
+      "nmi": 0.15082067924286896,
+      "ari": 0.08294053563748886,
+      "vendi": 3.5227386493438666,
+      "representation": "mean"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "checkpoint": "best-checkpoint-epoch=773-val_loss=1.65.ckpt",
+  "evaluation_seed": 1001,
+  "reference": "fresh Pinwheel draws",
+  "points": 10000,
+  "batch_size": 500,
+  "test_emd_epoch": 0.3587001007064045
+}

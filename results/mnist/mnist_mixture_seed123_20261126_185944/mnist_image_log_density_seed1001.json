@@ -1,0 +1,9 @@
+{
+  "seed": 1001,
+  "checkpoint": "best-checkpoint-epoch=176-val_loss=1.59.ckpt",
+  "epoch": 176,
+  "device": "cuda",
+  "n": 1000,
+  "coordinates": "logit-transformed MNIST",
+  "test_1000_mean_log_p_x_given_z": -849.5723263784923
+}

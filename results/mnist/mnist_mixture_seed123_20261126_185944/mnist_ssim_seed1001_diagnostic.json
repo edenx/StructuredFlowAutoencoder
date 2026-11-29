@@ -1,0 +1,40 @@
+{
+  "seed": 1001,
+  "checkpoint": "best-checkpoint-epoch=176-val_loss=1.59.ckpt",
+  "epoch": 176,
+  "device": "cuda",
+  "test_1000_ssim": null,
+  "grid_10x7_ssim": null,
+  "grid_ssim_by_digit": [
+    0.23182695252554758,
+    0.1893737997327532,
+    null,
+    0.19365394115447998,
+    0.2341024705341884,
+    0.17025935649871826,
+    0.16409778594970703,
+    0.20928398200443812,
+    null,
+    0.16448017529078893
+  ],
+  "errors": [
+    "grid digit 2: decoder output before inverse transform contains 5488/5488 nonfinite values",
+    "grid digit 8: decoder output before inverse transform contains 5488/5488 nonfinite values",
+    "test batch 0: decoder output before inverse transform contains 5488/50176 nonfinite values",
+    "test batch 1: decoder output before inverse transform contains 6272/50176 nonfinite values",
+    "test batch 2: decoder output before inverse transform contains 5488/50176 nonfinite values",
+    "test batch 3: decoder output before inverse transform contains 5488/50176 nonfinite values",
+    "test batch 4: decoder output before inverse transform contains 7056/50176 nonfinite values",
+    "test batch 5: decoder output before inverse transform contains 5488/50176 nonfinite values",
+    "test batch 6: decoder output before inverse transform contains 5488/50176 nonfinite values",
+    "test batch 7: decoder output before inverse transform contains 3136/50176 nonfinite values",
+    "test batch 8: decoder output before inverse transform contains 9408/50176 nonfinite values",
+    "test batch 9: decoder output before inverse transform contains 6056/50176 nonfinite values",
+    "test batch 10: decoder output before inverse transform contains 9408/50176 nonfinite values",
+    "test batch 11: decoder output before inverse transform contains 8624/50176 nonfinite values",
+    "test batch 12: decoder output before inverse transform contains 4704/50176 nonfinite values",
+    "test batch 13: decoder output before inverse transform contains 7056/50176 nonfinite values",
+    "test batch 14: decoder output before inverse transform contains 9408/50176 nonfinite values",
+    "test batch 15: decoder output before inverse transform contains 1568/31360 nonfinite values"
+  ]
+}

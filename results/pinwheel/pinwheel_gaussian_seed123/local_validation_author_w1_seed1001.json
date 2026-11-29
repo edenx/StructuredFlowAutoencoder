@@ -1,0 +1,21 @@
+{
+  "checkpoint": "best-checkpoint-epoch=917-val_loss=8.43.ckpt",
+  "reference": "data_test/pinwheel.csv",
+  "evaluation_seed": 1001,
+  "points": 5000,
+  "batch_size": 500,
+  "method": "Direct calls to the repository's test_step and test_generate methods with batch logging captured locally",
+  "per_batch_test_emd": [
+    0.2471638402988594,
+    0.5139578390795446,
+    0.3155397917211389,
+    0.34587575667493126,
+    0.41179301810607283,
+    0.4542614337818402,
+    0.48246370014956663,
+    0.43698898732587,
+    0.30219017356540556,
+    0.3691054392406562
+  ],
+  "mean_test_emd": 0.38793399799438855
+}

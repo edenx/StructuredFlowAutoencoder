@@ -1,0 +1,9 @@
+{
+  "cnf": "pinwheel_cnf_seed123",
+  "gaussian": "pinwheel_gaussian_seed123",
+  "pinmix": "pinwheel_mixture_seed123_20261126_154438",
+  "mnist": "mnist_gaussian_seed123_20261126_172238",
+  "mix": "mnist_mixture_seed123_20261126_185944",
+  "vae": "mnist_vae_seed123_ffa1o9dz",
+  "matched": "mnist_sfa_matched_seed123_nknm3h7n"
+}

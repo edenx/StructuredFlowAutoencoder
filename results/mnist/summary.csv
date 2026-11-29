@@ -1,0 +1,10 @@
+model,training_seed,checkpoint_epoch,test_n,evaluation_seeds,metric,value,status
+Gaussian-SFA,123,185,1000,1001-1005,mean_hard_nmi,0.1745,reported
+Gaussian-SFA,123,185,1000,1001-1005,mean_ari,0.0890,reported
+Mixture-SFA,123,176,1000,1001-1005,mean_hard_nmi,0.2979,reported
+Mixture-SFA,123,176,1000,1001-1005,mean_ari,0.1516,reported
+Gaussian-SFA,123,185,1000,1001,conditional_log_density,-729.6910,reported
+Mixture-SFA,123,176,1000,1001,conditional_log_density,-849.5723,reported
+Gaussian-SFA,123,185,1000,1001,ssim,0.234308,reported
+Mixture-SFA,123,176,1000,1001,ssim,,nonfinite_decoder_output
+VAE,123,196,10000,,clean_linear_probe_accuracy,0.9314,reported
